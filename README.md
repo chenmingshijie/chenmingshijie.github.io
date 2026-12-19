@@ -11,8 +11,15 @@ assets/       图片：门光、一张桌、路径图、十张卡面
 
 ## 部署
 
-服务器 `aliyun`（8.217.29.149）的 `/var/www/edupulse.cc/`，nginx 站点配置 `edupulse-main`。
-更新方式：改完本地 → `scp` 上传 `index.html` 与 `assets/` → 权限 `www-data:www-data`。
+两处同时上线，内容必须一致：
+
+1. **主站**：服务器 `aliyun`（8.217.29.149）的 `/var/www/edupulse.cc/`，nginx 站点配置 `edupulse-main`。
+   更新方式：改完本地 → `scp` 上传 `index.html` 与 `assets/` → 权限 `www-data:www-data`。
+2. **GitHub Pages 镜像**：`https://chenmingshijie.github.io/`
+   仓 `chenmingshijie/chenmingshijie.github.io`，`main` 分支根目录直接发布，无构建步骤。
+   更新方式：本地 commit → `git push origin main`，一分钟内自动生效。
+
+改完一处记得推另一处，两边页面要能逐字对上。
 
 ## 口径
 

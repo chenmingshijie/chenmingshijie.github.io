@@ -23,7 +23,7 @@ assets/       图片：门光、一张桌、路径图、十张卡面
 
 ## 备份
 
-E 盘同步盘 `E:\BaiduSyncdisk\个人随笔\外网访问服务\_备份_主站\` 为异地副本，只读备份，不在那里编辑。
+E 盘同步盘 `E:\BaiduSyncdisk\个人随笔\外网访问服务\_备份_代码仓库\09_主站_edupulse.cc.bundle` 为异地副本（git bundle，单文件）。
 
 ---
 

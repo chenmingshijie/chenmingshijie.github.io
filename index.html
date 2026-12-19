@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F1E3">
+<title>家庭博弈学 · 从今晚到那面墙</title>
+<meta name="description" content="一个家长的完整轨迹。不教你赢孩子。不卖课，不承诺效果，内容全部开源。">
+<link rel="canonical" href="https://edupulse.cc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="家庭博弈学">
+<meta property="og:title" content="家庭博弈学 · 从今晚到那面墙">
+<meta property="og:description" content="一个家长的完整轨迹。不教你赢孩子。">
+<meta property="og:url" content="https://edupulse.cc/">
+<style>
+:root{
+  --bg:#F7F1E3;
+  --ink:#241F1A;
+  --ink2:#5C544B;
+  --ink3:#93897A;
+  --line:rgba(92,74,52,.15);
+  --brand:#8C4A3F;
+  --paper:#FFFDF8;
+  --s02:#4E6FA8;
+  --s03:#3F7A7A;
+  --s04:#3F7A50;
+  --gate:#8A5E20;
+  --serif:"Songti SC","Songti TC",SimSun,"Times New Roman",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.78;
+  -webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;
+  text-rendering:optimizeLegibility;text-wrap:pretty;overflow-x:hidden;
+}
+a{color:inherit;}
+img{max-width:100%;display:block;border:0;}
+.wrap{max-width:660px;margin:0 auto;padding:calc(30px + env(safe-area-inset-top)) 22px calc(52px + env(safe-area-inset-bottom));}
+
+.kicker{font-size:12.5px;letter-spacing:.16em;color:var(--ink2);margin:0 0 10px;font-weight:500;}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.01em;}
+h1{font-size:clamp(30px,8.2vw,42px);line-height:1.3;margin:0 0 14px;}
+h2{font-size:clamp(22px,6vw,28px);line-height:1.44;margin:0 0 10px;}
+h3{font-size:17.5px;line-height:1.5;margin:0 0 6px;}
+p{margin:0 0 13px;}
+.lead{font-size:19px;line-height:1.72;color:#38322B;}
+.kw{color:var(--brand);font-weight:600;letter-spacing:.03em;}
+.note{font-size:14.5px;color:var(--ink2);line-height:1.72;}
+hr{border:0;border-top:1px solid var(--line);margin:34px 0;}
+.big-hr{border-top:1px solid rgba(0,0,0,.17);margin:44px 0 34px;}
+
+/* 首屏 */
+.hero{padding:6px 0 0;}
+.hero .sub{font-family:var(--serif);font-size:clamp(16px,4.4vw,19px);color:var(--brand);letter-spacing:.04em;margin:0 0 20px;}
+.hero .scene{font-size:18px;line-height:1.85;color:#2E2822;}
+.hero .scene p{margin:0 0 10px;}
+.hero .scene .turn{color:var(--brand);font-weight:500;}
+
+/* 首屏插画：像贴上去的一幅画 */
+.cover{max-width:430px;margin:30px auto 6px;padding:9px 9px 9px;
+  background:var(--paper);border:1px solid rgba(92,74,52,.2);border-radius:2px;
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 14px 30px -16px rgba(50,32,14,.55);}
+.cover img{width:100%;height:auto;display:block;border-radius:1px;}
+.cover figcaption{font-size:12px;color:var(--ink3);letter-spacing:.06em;text-align:center;padding:9px 0 2px;}
+.cover.s2{max-width:360px;margin:26px auto 12px;}
+
+/* 三段色标 */
+.chainbar{display:flex;gap:2px;height:4px;margin:14px 0 26px;border-radius:2px;overflow:hidden;}
+.chainbar i{flex:1;display:block;}
+.chainbar .c2{background:var(--s02);}
+.chainbar .c3{background:var(--s03);}
+.chainbar .c4{background:var(--s04);}
+
+/* 轨迹 */
+.track{position:relative;margin:40px 0 0;padding-left:32px;}
+.track::before{content:"";position:absolute;left:9px;top:10px;bottom:14px;width:1px;
+  background:linear-gradient(to bottom,var(--s02) 0%,var(--s02) 26%,var(--gate) 30%,var(--s03) 46%,var(--s03) 62%,var(--s04) 70%,var(--s04) 100%);}
+.node{position:relative;margin:0 0 34px;}
+.node .dot{position:absolute;left:-28px;top:9px;width:10px;height:10px;border-radius:50%;
+  background:var(--s02);box-shadow:0 0 0 4px var(--bg);}
+.node.s02 .dot{background:var(--s02);}
+.node.s03 .dot{background:var(--s03);}
+.node.s04 .dot{background:var(--s04);}
+.node.gate .dot{left:-29px;top:8px;width:12px;height:12px;border-radius:2px;background:var(--gate);transform:rotate(45deg);}
+.node .tag{font-size:11.5px;letter-spacing:.14em;color:var(--ink3);margin:0 0 2px;font-weight:600;}
+.node.s02 .tag{color:var(--s02);}
+.node.s03 .tag{color:var(--s03);}
+.node.s04 .tag{color:var(--s04);}
+.node.gate .tag{color:var(--gate);}
+.node .why{font-size:14.5px;color:var(--ink2);line-height:1.7;margin:0 0 14px;}
+
+/* 四步 */
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px;}
+.st{min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:5px;background:var(--paper);}
+.st b{display:block;font-family:var(--serif);font-size:16px;font-weight:600;line-height:1.4;}
+.st span{display:block;font-size:12.5px;color:var(--ink3);line-height:1.5;margin-top:2px;}
+
+/* 八根绳 */
+.eight{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:14px 0 12px;}
+.eight div{min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:5px;background:var(--paper);}
+.eight b{display:block;font-size:14.5px;font-weight:600;line-height:1.4;}
+.eight i{display:block;font-style:normal;font-size:12px;color:var(--ink3);line-height:1.45;margin-top:2px;}
+
+@media (min-width:480px){
+  .steps{grid-template-columns:repeat(4,minmax(0,1fr));}
+  .eight{grid-template-columns:repeat(4,minmax(0,1fr));}
+}
+
+/* 门 */
+.door{border:1px solid rgba(138,94,32,.34);border-radius:7px;background:#FBF3E4;padding:16px 16px 12px;margin:14px 0 0;}
+.door .dt{font-family:var(--serif);font-size:15.5px;font-weight:600;color:var(--gate);margin:0 0 10px;}
+.door ul{margin:0;padding:0;list-style:none;}
+.door li{font-size:15px;line-height:1.6;margin-bottom:8px;padding-left:20px;position:relative;color:#4A3A22;}
+.door li::before{content:"·";position:absolute;left:6px;top:-1px;font-weight:700;}
+.door li b{font-weight:600;}
+.door .tail{margin:12px 0 0;font-size:14.5px;color:var(--gate);font-weight:600;line-height:1.65;}
+
+/* 段落大号水印数字 */
+.node .bignum{position:absolute;right:-2px;top:-16px;font-family:var(--serif);font-weight:700;
+  font-size:66px;line-height:1;color:rgba(92,74,52,.075);pointer-events:none;user-select:none;}
+
+/* 终点：贴到墙上的那一张纸 */
+.end{position:relative;background:var(--paper);border:1px solid rgba(92,74,52,.22);
+  padding:26px 18px 20px;margin:12px 0 6px;transform:rotate(-1deg);
+  box-shadow:0 12px 26px -14px rgba(50,32,14,.62);}
+.end::before{content:"";position:absolute;top:-10px;left:50%;margin-left:-31px;
+  width:62px;height:20px;background:rgba(216,198,162,.62);
+  border-left:1px solid rgba(92,74,52,.1);border-right:1px solid rgba(92,74,52,.1);
+  transform:rotate(-2.5deg);}
+.end .et{font-family:var(--serif);font-size:19px;font-weight:600;margin:0 0 8px;}
+.end .es{font-size:14px;color:var(--ink2);line-height:1.7;margin:0;}
+
+/* 十张卡缩略图 */
+.cardgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:18px 0 6px;}
+.cd{display:block;text-decoration:none;color:inherit;min-width:0;flex:0 0 calc(50% - 6px);}
+.cd img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top center;
+  border:1px solid var(--line);border-radius:2px;background:#fff;
+  box-shadow:0 8px 18px -12px rgba(50,32,14,.6);transition:.15s;}
+.cd:active img{box-shadow:0 4px 10px -8px rgba(50,32,14,.6);}
+.cd b{display:block;font-size:11.5px;letter-spacing:.1em;color:var(--brand);margin-top:7px;font-weight:600;}
+.cd span{display:block;font-size:12.5px;color:var(--ink2);line-height:1.45;margin-top:1px;}
+@media (min-width:600px){
+  .cardgrid{gap:12px;}
+  .cd{flex:0 0 calc(25% - 9px);}
+  .cd span{font-size:12px;}
+}
+
+/* 引句块 */
+.quote{border-left:3px solid rgba(140,74,63,.35);padding:2px 0 2px 15px;margin:22px 0;font-size:16.5px;line-height:1.75;color:#3A332B;}
+.quote p:last-child{margin-bottom:0;}
+
+/* 不做的事 */
+.notice{background:var(--paper);border:1px solid var(--line);border-left:3px solid rgba(140,74,63,.5);border-radius:7px;padding:20px 18px 8px;margin:18px 0 0;}
+.notice h3{font-family:var(--sans);font-weight:700;font-size:19px;letter-spacing:.02em;margin-bottom:12px;}
+.notice ol{margin:0;padding-left:1.25em;}
+.notice li{font-size:15px;line-height:1.72;margin-bottom:9px;color:#3A332B;}
+
+/* 拿走 */
+.grab{display:flex;flex-direction:column;gap:9px;margin:16px 0 0;}
+.grab a{display:flex;justify-content:space-between;align-items:center;gap:12px;
+  text-decoration:none;padding:14px 15px;border:1px solid var(--line);border-radius:5px;
+  background:var(--paper);font-size:16px;line-height:1.5;transition:.15s;}
+.grab a:active{background:#F2EBDC;}
+.grab a .r{flex:0 0 auto;color:var(--ink3);font-size:13.5px;}
+.grab a b{font-family:var(--serif);font-weight:600;}
+.grab a small{display:block;font-size:12.5px;color:var(--ink3);font-weight:400;margin-top:2px;}
+
+/* 完整总图 */
+details.mapmargin{margin:16px 0 0;border-top:1px solid var(--line);padding-top:16px;}
+details.mapmargin summary{cursor:pointer;list-style:none;font-size:15px;color:var(--brand);
+  padding:4px 26px 4px 0;position:relative;}
+details.mapmargin summary::-webkit-details-marker{display:none;}
+details.mapmargin summary::after{content:"＋";position:absolute;right:2px;top:2px;color:var(--brand);}
+details.mapmargin[open] summary::after{content:"－";}
+details.mapmargin .maphint{font-size:13px;color:var(--ink3);margin:8px 0 10px;line-height:1.6;}
+details.mapmargin img{border:1px solid var(--line);border-radius:4px;background:#fff;}
+
+/* 页脚 */
+.pfoot{border-top:1px solid var(--line);margin-top:48px;padding-top:22px;font-size:13.5px;color:var(--ink2);line-height:1.85;}
+.pfoot .row{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:14px;font-size:14.5px;}
+.pfoot .row a{text-decoration:none;color:var(--brand);border-bottom:1px solid rgba(140,74,63,.25);}
+.pfoot p{margin:0 0 9px;}
+.pfoot .warnline{color:#8A3A36;font-size:13.5px;line-height:1.7;margin:14px 0 12px;
+  border-left:3px solid rgba(176,58,54,.5);padding-left:12px;}
+.pfoot .sign{font-size:12.5px;color:var(--ink3);letter-spacing:.08em;margin-top:22px;}
+
+@media (max-width:400px){
+  body{font-size:16.5px;}
+  .st,.eight div{padding:9px 10px;}
+}
+/* 四根柱子 */
+.pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 0;}
+.pl{min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:5px;background:var(--paper);}
+.pl b{display:block;font-family:var(--serif);font-size:15px;font-weight:600;line-height:1.4;}
+.pl span{display:block;font-size:12px;color:var(--ink3);line-height:1.5;margin-top:3px;}
+.pl.cut{border-color:rgba(140,74,63,.42);background:#FBF3E4;}
+.pl.cut b{color:var(--brand);}
+.pl.cut span{color:#8A5E20;}
+@media (min-width:480px){.pillars{grid-template-columns:repeat(4,minmax(0,1fr));}}
+
+/* 乘法式 */
+.eq{background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:14px 15px;margin:16px 0 10px;
+  font-family:var(--serif);font-size:15px;line-height:1.95;color:#3A332B;}
+.eq b{color:var(--brand);font-weight:600;}
+.eq .eqsub{display:block;font-family:var(--sans);font-size:13px;line-height:1.7;color:var(--ink2);margin-top:5px;}
+
+/* 分型 / 四根地基 */
+.rows{display:flex;flex-direction:column;gap:7px;margin:14px 0 0;}
+.rw{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;padding:10px 12px;
+  border:1px solid var(--line);border-radius:5px;background:var(--paper);}
+.rw b{flex:0 0 auto;font-family:var(--serif);font-size:14px;font-weight:600;line-height:1.5;}
+.rw span{flex:1 1 150px;min-width:0;font-size:13px;color:var(--ink2);line-height:1.55;}
+.rw.warn{border-color:rgba(176,58,54,.34);background:#FBF3F2;}
+.rw.warn b{color:#8A3A36;}
+
+/* 因果链 */
+.chain{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px;}
+.chain i{flex:1 1 auto;font-style:normal;font-size:12.5px;line-height:1.5;
+  padding:8px 10px;border-radius:4px;background:rgba(140,74,63,.065);color:#5C544B;}
+
+@media print{
+  body{background:#fff;}
+  .pfoot,.grab,details.mapmargin summary{display:none !important;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <p class="kicker">家庭博弈学 · 公益开源</p>
+    <h1>从今晚<br>到那面墙</h1>
+    <p class="sub">一个家长的完整轨迹。不教你赢孩子。</p>
+
+    <div class="scene">
+      <p>如果今晚你刚吵完一架。</p>
+      <p>碗一推，心想：说了十年，还是这样。</p>
+      <p><span class="turn">不过这次有点不一样</span>——你开始怀疑，问题可能不只在孩子身上。</p>
+      <p class="note" style="margin-top:12px;">这条路就是从那一晚开始的。走到头，是你家墙上多出一张纸。</p>
+    </div>
+
+    <figure class="cover">
+      <img src="assets/door-light.jpg" alt="一扇开着的木门，暖光从门里照出来，一家三口的背影正朝门走去">
+      <figcaption>门 与 光</figcaption>
+    </figure>
+  </div>
+
+  <hr class="big-hr">
+
+  <h2>AI 只拆掉了第四根</h2>
+  <p class="note">传统父母的权威，站在四根柱子上。</p>
+
+  <div class="pillars">
+    <div class="pl"><b>他愿意看你</b><span>承认</span></div>
+    <div class="pl"><b>他离不开你</b><span>饭 · 住 · 签字</span></div>
+    <div class="pl"><b>你说的话算数</b><span>兑现率</span></div>
+    <div class="pl cut"><b>你懂得比他多</b><span>知识优势 · 已断</span></div>
+  </div>
+
+  <p style="margin-top:18px;">AI 拆掉的是第四根，而且只拆了这一根。</p>
+  <p>前三根都还在。他还需要你做饭，需要你签字，需要你在出事时兜底。你说的「明天八点起床」，仍然可能兑现。</p>
+  <p>但「你懂得比他多」，在他十二岁以后基本不成立了。他查得比你快，看得比你广。你说这个专业没前途，他手机里有十个反例。</p>
+  <p>问题在这里：<b>大多数父母只练过第四根。</b>读书、讲道理、摆事实、分析利弊——这套动作全部建立在「我信息比你全」之上。第四根一断，整套动作空转。</p>
+  <p>而前三根，他们既没练过，也不觉得那算教育。</p>
+
+  <div class="eq">
+    规则效力 ≈ <b>权威</b> × 通道可见度 × 供给人共识 × 例外成本 × 示范一致性
+    <span class="eqsub">权威 ≈ 承认 × 不可替代 × 兑现率</span>
+  </div>
+
+  <p class="note">这是一条乘法，不是加法。任何一项接近零，整体就接近零。所以「你什么都做对了，还是不管用」——先查第一项。</p>
+  <p>这三项是从上面四根并出来的：<b>承认</b>＝他愿意看你＋你懂得比他多，<b>不可替代</b>＝他离不开你，<b>兑现率</b>＝你说的话算数。所以第四根一断，「承认」不是归零，是掉了一半——剩下的一半，是他还愿意抬头看你。</p>
+
+  <hr class="big-hr">
+
+  <h2>先把这两个字说清</h2>
+  <p class="lead">这里的<span class="kw">博弈</span>，指<span class="kw">结构</span>，不指输赢。</p>
+  <p>谁在给，谁说了算，多少算够。这三件事没说清，方法越对越没用。</p>
+  <p>好方法到你家不灵，多半不是方法的问题——是这个家只能那样转。</p>
+  <p>所以它不问"该怎么管"，它先问一句：<b>这个家的形状是什么。</b>不问清之前，不给方法。</p>
+
+  <hr class="big-hr">
+
+  <h2>先判是哪一种，再决定动哪里</h2>
+  <p class="lead">分型不回答「这孩子是什么人」，只回答「先动哪里」。</p>
+
+  <div class="rows">
+    <div class="rw warn"><b>S1　胁迫筹码</b><span>家里有人拿「我不活了」「我走了」换东西。此时不给方法，先处置安全。</span></div>
+    <div class="rw"><b>S2a　跨代兜底</b><span>祖辈独立给钱、给饭、给退路，你的规则被绕开。先让通道可见。</span></div>
+    <div class="rw"><b>S2b　单点兜底</b><span>家里有两本账，给的那个人不敢说。先让通道可见。</span></div>
+    <div class="rw"><b>S2c　共识缺失</b><span>只有一个供给人，却有两个说法。先对齐一条，别急着立规矩。</span></div>
+    <div class="rw"><b>S3　生存约束</b><span>卡在时间、钱、体力。该做的是砍掉一件事，不是加陪伴动作。</span></div>
+  </div>
+
+  <p style="margin-top:16px;"><b>五型的干预对象，没有一个是孩子。</b></p>
+  <p class="note">这就是分型与「管教方法」的分界线。判型按不可逆损失排序，不按严重程度排序：S1 排第一，不是因为它最严重，是因为只有它的损失退不回来。</p>
+  <p class="note">这里的「通道」，专指一条道：钱和东西从谁手上流到他那儿。上面乘法式里的「通道可见度」是同一件事——你看不看得见、核不核得了。它和你讲的话他听没听见，不是一回事。</p>
+
+  <hr class="big-hr">
+
+  <h2>三段，一条链</h2>
+  <p class="note">02 开始松绑 → 03 全面松绑 → 04 共建。圈可以走很多遍，门只有两道。<br>一遍一晚上就够；要以年计，是因为在回退干道上来回走。</p>
+  <div class="chainbar"><i class="c2"></i><i class="c3"></i><i class="c4"></i></div>
+
+  <div class="track">
+
+    <div class="node s02">
+      <span class="dot"></span>
+      <span class="bignum">02</span>
+      <p class="tag">02　开始松绑</p>
+      <h3>先看见，再动手</h3>
+      <p class="why">个人两轮。先看清，才松得下手——镜头只对着自己这一侧，不对着孩子。</p>
+
+      <figure class="cover s2">
+        <img src="assets/one-table.jpg" alt="一张老方桌，桌面是棋盘，三副碗筷围坐，墙上有一道裂缝，光从裂缝里照进来">
+        <figcaption>一 桌 棋</figcaption>
+      </figure>
+      <p class="note" style="text-align:center;margin:-4px 0 24px;">桌上有几副碗筷，就有几个人在这局里。<br>多数时候，你只数了孩子一个。</p>
+
+      <p class="note" style="margin-bottom:9px;">第一轮　他还不知道要看什么，所以从「看见」进</p>
+      <div class="steps">
+        <div class="st"><b>看见</b><span>看清这张桌子</span></div>
+        <div class="st"><b>认疼</b><span>那口气不跳过</span></div>
+        <div class="st"><b>换解释</b><span>不是我不行</span></div>
+        <div class="st"><b>挑一件</b><span>挑一张卡</span></div>
+      </div>
+
+      <p class="note" style="margin:16px 0 9px;">第二轮　拿着卡做一次</p>
+      <div class="steps">
+        <div class="st"><b>动作</b><span>就做那一件</span></div>
+        <div class="st"><b>感受</b><span>做完才知道</span></div>
+        <div class="st"><b>归因</b><span>哪一步没成</span></div>
+        <div class="st"><b>认知</b><span>这才算懂了</span></div>
+      </div>
+
+      <p class="note" style="margin-top:14px;">认知不是动作的原因，是做完之后对结果的解释。它一变，就回到第一轮，带着新眼睛再走一遍。</p>
+      <p class="note">走几圈不定：有时两圈就够，有时要一整年。圈没走够，门一那三条答不上来。</p>
+    </div>
+
+    <div class="node gate">
+      <span class="dot"></span>
+      <p class="tag">门　一</p>
+      <h3>圈走够了，三样到手，才准进下一段</h3>
+      <div class="door">
+        <p class="dt">过了这道门，你手上有三样：</p>
+        <ul>
+          <li><b>一张桌子</b>　说清谁在给、谁说了算</li>
+          <li><b>两张卡</b>　不看说明也会用</li>
+          <li><b>一个人</b>　家里有人知道，而且不反对</li>
+        </ul>
+        <p class="tail">你不再想「修孩子」，开始想「改自己那一手」。</p>
+      </div>
+      <p class="note" style="margin-top:12px;">这道门不看分数，也不看你道理讲得多好。是「不反对」，不是「全家同意」。</p>
+    </div>
+
+    <div class="node s03">
+      <span class="dot"></span>
+      <span class="bignum">03</span>
+      <p class="tag">03　全面松绑</p>
+      <h3>松开八根绳</h3>
+      <p class="why">一个位面一条动作，不承诺结果。从自己先开。</p>
+
+      <div class="eight">
+        <div><b>1 自己</b><i>该松的是自责，不是责任</i></div>
+        <div><b>2 伴侣</b><i>感情是产物，不是前提</i></div>
+        <div><b>3 孩子</b><i>改条件，不靠硬压</i></div>
+        <div><b>4 钱</b><i>双系抚育，单系继替</i></div>
+        <div><b>5 老人</b><i>圈子随中心分量缩</i></div>
+        <div><b>6 亲戚</b><i>亲属是划出来的</i></div>
+        <div><b>7 时间</b><i>先看清催的密度</i></div>
+        <div><b>8 名声</b><i>失礼不等于判你不成立</i></div>
+      </div>
+
+      <p class="note">八个位面里，七个不是孩子。</p>
+      <p class="note">每个动作只带一句「不承诺什么」。动作可以照做，流程必须承诺——守住这条，这一段才不是又一本流程书。</p>
+    </div>
+
+    <div class="node s04">
+      <span class="dot"></span>
+      <span class="bignum">04</span>
+      <p class="tag">04　家庭共建</p>
+      <h3>四站，最后才落到「我家」</h3>
+      <p class="why">看见 → 立尺 → 上手 → 成章。前两站你一个人做，后两站全家人签字。</p>
+
+      <div class="steps">
+        <div class="st"><b>第1站</b><span>看见 · 三个数</span></div>
+        <div class="st"><b>第2站</b><span>立尺 · 先立你的</span></div>
+        <div class="st"><b>第3站</b><span>上手 · 真做一遍</span></div>
+        <div class="st"><b>第4站</b><span>成章 · 一页纸</span></div>
+      </div>
+
+      <p class="note" style="margin-top:14px;">站内小回退：立尺立不成，回第 1 站重看。退几次都行，顺序不能跳。上一站没做完，不进下一站；两站之间至少隔一周。</p>
+    </div>
+
+    <div class="node gate">
+      <span class="dot"></span>
+      <p class="tag">门　二</p>
+      <h3>四样齐了才叫「成章」</h3>
+      <div class="door">
+        <p class="dt">过了这道门，这个家有了四样：</p>
+        <ul>
+          <li><b>四条家规</b>　钟点 ＋ 动作 ＋ 谁负责</li>
+          <li><b>四个签名上墙</b>　孩子、家长一、家长二、其他家人</li>
+          <li><b>三条底线</b></li>
+          <li><b>一次共同决定</b>　你和孩子都签了字</li>
+        </ul>
+        <p class="tail">这是阶段性成果，不是「学会了」。</p>
+      </div>
+      <p class="note" style="margin-top:12px;">「早点睡」不算家规，是心愿。家规要写成钟点、动作、谁负责——写不出这三样，就还是心愿。</p>
+    </div>
+
+    <div class="node s04" style="margin-bottom:0;">
+      <span class="dot"></span>
+      <p class="tag">终点</p>
+      <div class="end">
+        <p class="et">你家墙上多了一张纸</p>
+        <p class="es">四条约定 · 三道关 · 四条家规 · 四个签名</p>
+        <p class="es" style="margin-top:6px;color:var(--ink3);">不交学校，不拍照，不进档案。</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="quote">
+    <p><b>回退干道：</b>退得越深，说明前面那层越没走通。</p>
+    <p>四站推不动，退回 03；03 也走不通，退回 02。退到能站稳为止——退不是失败，是这条路本来的走法。</p>
+  </div>
+
+  <hr>
+
+  <h2>不在主链上的三本</h2>
+  <p class="note">它们不进先后顺序，是参照层。</p>
+  <div class="grab" style="margin-top:14px;">
+    <a href="https://github.com/chenmingshijie" target="_blank" rel="noopener">
+      <span><b>01　底层理论</b><small>整系列的理论地基。同行看得懂，家长不必从这本读起</small></span>
+      <span class="r">→</span>
+    </a>
+    <a href="https://github.com/chenmingshijie" target="_blank" rel="noopener">
+      <span><b>05　特殊家庭的家庭博弈</b><small>单亲、重组、隔代、留守——结构不同，走法不同</small></span>
+      <span class="r">→</span>
+    </a>
+    <a href="https://github.com/chenmingshijie" target="_blank" rel="noopener">
+      <span><b>06　案例研究</b><small>与家长共建。走完主链之后再看</small></span>
+      <span class="r">→</span>
+    </a>
+  </div>
+
+  <hr class="big-hr">
+
+  <h2>今晚就能拿走的东西</h2>
+  <p class="note">不用通读，也不用按顺序。先说你最疼的是哪一处，它告诉你今晚该拿哪一张。</p>
+
+  <div class="cardgrid">
+    <a class="cd" href="https://ai.edupulse.cc/cards/ai-01.html"><img src="assets/cards/ai-01.jpg" alt="AI-01 你今天最疼的是哪一处"><b>AI-01</b><span>你最疼的是哪一处</span></a>
+    <a class="cd" href="https://ai.edupulse.cc/cards/ai-02.html"><img src="assets/cards/ai-02.jpg" alt="AI-02 我打算管到哪一年"><b>AI-02</b><span>我打算管到哪一年</span></a>
+    <a class="cd" href="https://ai.edupulse.cc/cards/ai-03.html"><img src="assets/cards/ai-03.jpg" alt="AI-03 这本账我算的是哪一笔"><b>AI-03</b><span>这本账，算的是哪一笔</span></a>
+    <a class="cd" href="https://ai.edupulse.cc/cards/ai-04.html"><img src="assets/cards/ai-04.jpg" alt="AI-04 我家现在是什么结构"><b>AI-04</b><span>我家现在是什么结构</span></a>
+    <a class="cd" href="https://ai.edupulse.cc/cards/ai-05.html"><img src="assets/cards/ai-05.jpg" alt="AI-05 五型判定表"><b>AI-05</b><span>五型判定表</span></a>
+    <a class="cd" href="https://ai.edupulse.cc/cards/ai-06.html"><img src="assets/cards/ai-06.jpg" alt="AI-06 这条约定作不作数"><b>AI-06</b><span>这条约定，作不作数</span></a>
+    <a class="cd" href="https://ai.edupulse.cc/cards/ai-07.html"><img src="assets/cards/ai-07.jpg" alt="AI-07 方法失灵卡在哪一格"><b>AI-07</b><span>方法失灵，卡在哪一格</span></a>
+    <a class="cd" href="https://ai.edupulse.cc/cards/ai-08.html"><img src="assets/cards/ai-08.jpg" alt="AI-08 说错一句话最坏会怎样"><b>AI-08</b><span>说错一句话，最坏会怎样</span></a>
+    <a class="cd" href="https://ai.edupulse.cc/cards/ai-09.html"><img src="assets/cards/ai-09.jpg" alt="AI-09 哪些该分哪些该让"><b>AI-09</b><span>哪些该分，哪些该让</span></a>
+    <a class="cd" href="https://ai.edupulse.cc/cards/ai-10.html"><img src="assets/cards/ai-10.jpg?v=20261218c" alt="AI-10 一张纸的六格"><b>AI-10</b><span>一张纸的六格</span></a>
+  </div>
+
+  <div class="grab">
+    <a href="https://ai.edupulse.cc/">
+      <span><b>三十秒找一张卡</b><small>三道闸门，十二句话，给你一个卡号</small></span>
+      <span class="r">去挑 →</span>
+    </a>
+    <a href="https://github.com/chenmingshijie" target="_blank" rel="noopener">
+      <span><b>四问一图 · 五型 · 余量</b><small>这套体系里几个只属于它的词，都在仓库里</small></span>
+      <span class="r">GitHub →</span>
+    </a>
+  </div>
+
+  <details class="mapmargin">
+    <summary>看完整的总路径原图</summary>
+    <p class="maphint">上面这一页就是这张图的文字版。原图信息更密，适合打印出来贴在书桌前。</p>
+    <a href="assets/path-map.png?v=20261218c" target="_blank" rel="noopener">
+      <img src="assets/path-map.png?v=20261218c" alt="家庭博弈学总路径图：从今晚到那面墙">
+    </a>
+    <p class="maphint" style="margin:10px 0 0;">看不清就点图片，新窗口打开原图。</p>
+  </details>
+
+  <hr class="big-hr">
+
+  <h2>谁在做</h2>
+  <p class="lead">一个不教你赢孩子的人。</p>
+  <p>这套东西不是先有观点、再找依据。是先写了底册，再拆成工具，最后才敢对外讲。</p>
+
+  <div class="rows">
+    <div class="rw"><b>一　底册</b><span>《体系底册》内参版。同行看得懂，家长不必从这里读起。</span></div>
+    <div class="rw"><b>二　工具</b><span>十张工具卡、四问一图、五型判定。当场拿得走，不靠记。</span></div>
+    <div class="rw"><b>三　边界</b><span>七条「不做的事」，加一条高危流程。不敢乱来的人才可信。</span></div>
+    <div class="rw"><b>四　开源</b><span>全量放在公开仓库，版本可查。不是生意，动机才说得清。</span></div>
+  </div>
+
+  <p class="note" style="margin-top:14px;">对外身份是主编和提出者，不是「第一人」。第一是排名，会被超过；命名是来源，拿不走。</p>
+
+  <h2 style="margin-top:40px;">出版前，谁读过</h2>
+  <p>书稿在成书之前，先请五类人读过：复旦大学的教授、西北工业大学的教授、一位高校校长、一位央企高管、一位上市公司高管。</p>
+  <p class="note">他们要看的不是文笔，是这套东西能不能真的落地。反馈集中在同一句：这个问题，比想象中严重。</p>
+
+  <hr class="big-hr">
+
+  <h2>为什么这件事<span class="kw">必须免费</span></h2>
+  <p>不是因为我们高尚。是因为用商业方式做，它一定会做坏。</p>
+
+  <div class="chain">
+    <i>商业化，要转化</i>
+    <i>要转化，得先制造焦虑</i>
+    <i>家长被催紧，更用力地管</i>
+    <i>结构没变，方法加码</i>
+    <i>更失败，更焦虑</i>
+  </div>
+
+  <p style="margin-top:14px;">这条链走到底，是这个品类信誉破产。因为它主张的是松下来，卖的却是再紧一点。<b>你卖的东西，和你喊的话，天生互斥。</b></p>
+  <p>所以这件事只能由不指望它赚钱的人来做。</p>
+  <p class="note">书将来会出，但它是凭证，不是商品：电子版免费，纸质版卖的是能摆在桌上这件事。如将来有收入，只来自机构采购与纸质书成本，不来自家长的焦虑。</p>
+
+  <div class="notice">
+    <h3>我们不做的事</h3>
+    <ol>
+      <li>不卖课包，不做训练营，不做「打卡返现」。</li>
+      <li>不承诺效果，不给时间表。不说「三个月见效」。</li>
+      <li>不给孩子打分，不给家长打分。</li>
+      <li>不制造紧迫感。不写「再不学就晚了」。</li>
+      <li>不把家长当问题源。诊断的对象是结构，不是人。</li>
+      <li>凡涉自伤、轻生、离家，一律先处置，不进入方法讨论。</li>
+      <li>内容开源。如将来产生收入，只来自机构采购与纸质书成本，不来自家长的焦虑。</li>
+    </ol>
+  </div>
+
+  <div class="pfoot">
+    <div class="row">
+      <a href="https://ai.edupulse.cc/">十张纸</a>
+      <a href="https://github.com/chenmingshijie/family-game-theory">GitHub</a>
+      <a href="https://github.com/chenmingshijie/family-game-theory/blob/main/CHANGELOG.md">更新日志</a>
+      <a href="https://github.com/chenmingshijie/family-ai-literacy">家庭 AI 素养路线图</a>
+    </div>
+    <p><b>边界。</b>这套东西是家庭教育结构自查工具，不是临床心理测评，不具诊断效力，无法律效力，不替代心理咨询与家庭治疗。涉及未成年人心理危机、成瘾、家暴、监护争议的，请交由专业人士与法定机构处置。</p>
+    <p><b>隐私。</b>没有账号，没有注册，不挂统计代码，不设 Cookie，不收集你的任何信息。你填的卡，只存在你自己的设备里。</p>
+    <p class="warnline">如果你家里出现过「我不活了」「我走了」这样的话，先别挑卡。先找人、先处置，打 120 / 110。这件事排在所有方法前面。</p>
+    <p><b>授权。</b>工具卡与站点页面为 CC BY-NC-SA 4.0：可自由打印、转发、在家长会与课堂上使用，须保留署名「宸铭视界 · 破壁小海马」、非商业、同样方式共享。书稿正文著作权全部保留，不在授权范围内。机构使用另行授权。</p>
+    <p class="sign">© 2026 宸铭视界 · 破壁小海马　｜　edupulse.cc　｜　微信公众号「宸铭视界」</p>
+  </div>
+
+</div>
+</body>
+</html>
